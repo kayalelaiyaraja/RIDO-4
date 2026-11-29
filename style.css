@@ -1,0 +1,528 @@
+
+/* =================================
+   RIDO TAXI - MIDNIGHT NAVY & TAN
+================================= */
+
+:root {
+    --navy: #101c2c;
+    --navy-light: #18283b;
+    --navy-card: #1d3045;
+    --tan: #c5a880;
+    --tan-light: #dfc9a8;
+    --text: #e4e0d8;
+    --muted: #b4b1aa;
+    --border: #34465a;
+    --danger: #d38c83;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 76px;
+    background: var(--navy-light);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+}
+
+.logo, footer h2 {
+    color: var(--tan);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span, footer h2 span {
+    color: var(--text);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--tan);
+}
+
+.menu-toggle {
+    display: none;
+    color: var(--tan);
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 85px 7%;
+    scroll-margin-top: 75px;
+}
+
+.hero {
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, var(--navy), var(--navy-light));
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: var(--tan);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--tan);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.hero-art {
+    width: 300px;
+    height: 260px;
+    border: 1px solid var(--tan);
+    border-radius: 25px;
+    background: var(--navy-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(2deg);
+}
+
+.car-icon {
+    font-size: 100px;
+}
+
+.art-label {
+    color: var(--tan);
+    letter-spacing: 2px;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* BUTTONS */
+
+.primary-btn, .secondary-btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border: 1px solid var(--tan);
+    border-radius: 7px;
+    font-weight: 700;
+    transition: 0.3s;
+    margin: 8px 8px 8px 0;
+}
+
+.primary-btn {
+    background: var(--tan);
+    color: var(--navy);
+}
+
+.primary-btn:hover {
+    background: var(--tan-light);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--tan);
+}
+
+.secondary-btn:hover {
+    background: var(--tan);
+    color: var(--navy);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+}
+
+.live-label {
+    color: var(--tan);
+    font-size: 13px;
+}
+
+/* DASHBOARD CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--navy-card);
+    padding: 27px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: var(--tan);
+    transform: translateY(-5px);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: var(--tan);
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+/* FORMS */
+
+.content-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    color: var(--tan-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 13px;
+    color: var(--text);
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+.field input:focus, .field select:focus {
+    border-color: var(--tan);
+    box-shadow: 0 0 0 2px rgba(197,168,128,0.12);
+}
+
+.field input::placeholder {
+    color: #888b8c;
+}
+
+.field select option {
+    background: var(--navy);
+}
+
+.form-title {
+    color: var(--tan);
+    font-size: 18px;
+    margin: 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.field small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* DISTANCE CALCULATOR */
+
+.distance-panel {
+    margin: 30px 0;
+    padding: 25px;
+    background: var(--navy-card);
+    border: 1px solid var(--tan);
+    border-radius: 10px;
+}
+
+.distance-panel h3 {
+    color: var(--tan);
+    margin-bottom: 7px;
+}
+
+.distance-panel p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.distance-field {
+    margin-top: 20px;
+    max-width: 400px;
+}
+
+.status-message {
+    margin-top: 12px;
+}
+
+/* FARE */
+
+.fare-panel {
+    background: var(--navy-card);
+    border: 1px solid var(--tan);
+    border-radius: 10px;
+    padding: 22px;
+    margin: 25px 0 10px;
+}
+
+.fare-panel span {
+    color: var(--muted);
+}
+
+.fare-panel h2 {
+    color: var(--tan);
+    font-size: 35px;
+}
+
+.fare-panel p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+    background: var(--navy-light);
+}
+
+th {
+    color: var(--tan);
+    background: var(--navy-card);
+    font-size: 13px;
+    text-align: left;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    color: var(--text);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: var(--navy-card);
+}
+
+.action-btn {
+    background: transparent;
+    color: var(--tan);
+    border: 1px solid var(--tan);
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin: 2px;
+}
+
+.delete-btn {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.status-badge {
+    color: var(--tan-light);
+    background: var(--navy-card);
+    border: 1px solid var(--tan);
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--navy-light);
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .topbar {
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: var(--navy-light);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-art {
+        width: 100%;
+        max-width: 350px;
+        height: 200px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+}
+
+@media (max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+}
